@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KFC | Finger Lickin' Good</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff;
+    color: #222;
+}
+
+/* HEADER */
+header {
+    background: #e4002b;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 15px #0002;
+}
+
+.logo {
+    color: white;
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 12px;
+    border-radius: 6px;
+    transition: .3s;
+}
+
+nav a:hover {
+    background: white;
+    color: #e4002b;
+}
+
+/* HERO */
+.hero {
+    min-height: 550px;
+    background:
+    linear-gradient(90deg, #000b, #0003),
+    url("https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=1600&q=85");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 9%;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 60px;
+    max-width: 650px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.hero p {
+    font-size: 20px;
+    max-width: 550px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #e4002b;
+    color: white;
+    text-decoration: none;
+    padding: 16px 30px;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: .3s;
+    width: fit-content;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #b80022;
+    transform: scale(1.05);
+}
+
+/* GENERAL SECTIONS */
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 45px;
+}
+
+/* ABOUT */
+.about {
+    background: #f5f5f5;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-content img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.about-text h3 {
+    color: #e4002b;
+    font-size: 29px;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    line-height: 1.9;
+    margin-bottom: 15px;
+    color: #555;
+}
+
+/* MENU */
+.menu {
+    background: white;
+}
+
+.menu-categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.category-btn {
+    padding: 12px 22px;
+    background: #eee;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.category-btn.active,
+.category-btn:hover {
+    background: #e4002b;
+    color: white;
+}
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.food-card {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #0002;
+    transition: .3s;
+    text-align: center;
+    padding-bottom: 22px;
+}
+
+.food-card:hover {
+    transform: translateY(-9px);
+}
+
+.food-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.food-card h3 {
+    margin: 18px 10px 10px;
+    font-size: 21px;
+}
+
+.food-card p {
+    color: #777;
+    padding: 0 15px;
+    line-height: 1.5;
+}
+
+.price {
+    display: block;
+    color: #e4002b;
+    font-size: 23px;
+    font-weight: bold;
+    margin: 15px;
+}
+
+.food-card .btn {
+    padding: 11px 22px;
+}
+
+/* OFFERS */
+.offers {
+    background: #e4002b;
+    color: white;
+    text-align: center;
+}
+
+.offers .section-subtitle {
+    color: #ffe2e7;
+}
+
+.offer-box {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    color: #222;
+    padding: 40px;
+    border-radius: 18px;
+}
+
+.offer-box h3 {
+    color: #e4002b;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.offer-box p {
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+/* GALLERY */
+.gallery {
+    background: #f5f5f5;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.04);
+}
+
+/* CONTACT */
+.contact {
+    text-align: center;
+}
+
+.contact p {
+    line-height: 2;
+    font-size: 18px;
+    margin: 12px;
+}
+
+/* FOOTER */
+footer {
+    background: #171717;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+footer span {
+    color: #e4002b;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 200;
+    inset: 0;
+    background: #000b;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    max-width: 450px;
+    width: 100%;
+    padding: 35px;
+    border-radius: 15px;
+    text-align: center;
+    position: relative;
+}
+
+.modal-content h2 {
+    color: #e4002b;
+    margin-bottom: 18px;
+}
+
+.modal-content p {
+    line-height: 1.7;
+}
+
+.close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* MOBILE */
+@media(max-width: 800px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">KFC 🍗</div>
+
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#menu">Our Menu</a></li>
+            <li><a href="#offers">Offers</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HOME -->
+<main>
+<section class="hero" id="home">
+    <h1>Welcome to KFC World!</h1>
+    <p>
+        Discover the delicious world of crispy chicken,
+        amazing burgers and unforgettable flavors.
+        Fresh taste, great food and happiness in every bite!
+    </p>
+    <a href="#menu" class="btn">EXPLORE OUR MENU</a>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <h2 class="section-title">About KFC</h2>
+    <p class="section-subtitle">The story behind the famous chicken</p>
+
+    <div class="about-content">
+        <img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=900&q=85" alt="Crispy fried chicken">
+
+        <div class="about-text">
+            <h3>Our Story</h3>
+            <p>
+                KFC stands for Kentucky Fried Chicken.
+                It is one of the world's most famous fast-food
+                restaurant brands.
+            </p>
+            <p>
+                The story began with Colonel Harland Sanders,
+                who started selling fried chicken in Kentucky, USA.
+            </p>
+            <p>
+                In 1952, the first KFC franchise opened.
+                Today, KFC restaurants can be found in many
+                countries around the world.
+            </p>
+            <p>
+                KFC is especially famous for its crispy fried
+                chicken and its secret blend of 11 herbs and spices.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+    <h2 class="section-title">Our Delicious Menu</h2>
+    <p class="section-subtitle">
+        Discover your favorite KFC food!
+    </p>
+
+    <div class="menu-categories">
+        <button class="category-btn active" onclick="filterMenu('all',this)">All</button>
+        <button class="category-btn" onclick="filterMenu('chicken',this)">Chicken</button>
+        <button class="category-btn" onclick="filterMenu('burgers',this)">Burgers</button>
+        <button class="category-btn" onclick="filterMenu('sides',this)">Sides</button>
+        <button class="category-btn" onclick="filterMenu('drinks',this)">Drinks</button>
+    </div>
+
+    <div class="food-grid">
+
+        <div class="food-card" data-category="chicken">
+            <img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=600&q=80" alt="Fried chicken">
+            <h3>Original Chicken</h3>
+            <p>Classic crispy chicken with a special flavor.</p>
+            <span class="price">$5.99</span>
+            <button class="btn" onclick="showDetails('Original Chicken','Classic KFC-style chicken, prepared with a delicious blend of herbs and spices.')">View Details</button>
+        </div>
+
+        <div class="food-card" data-category="burgers">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Chicken burger">
+            <h3>Zinger Burger</h3>
+            <p>Spicy chicken burger with fresh vegetables.</p>
+            <span class="price">$4.99</span>
+            <button class="btn" onclick="showDetails('Zinger Burger','A crispy spicy chicken fillet with lettuce and delicious sauce in a soft bun.')">View Details</button>
+        </div>
+
+        <div class="food-card" data-category="chicken">
+            <img src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=600&q=80" alt="Chicken wings">
+            <h3>Hot Wings</h3>
+            <p>Delicious spicy and crispy chicken wings.</p>
+            <span class="price">$6.49</span>
+            <button class="btn" onclick="showDetails('Hot Wings','Crispy chicken wings with a spicy coating. Perfect for sharing!')">View Details</button>
+        </div>
+
+        <div class="food-card" data-category="sides">
+            <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80" alt="French fries">
+            <h3>French Fries</h3>
+            <p>Golden and crispy potato fries.</p>
+            <span class="price">$2.49</span>
+            <button class="btn" onclick="showDetails('French Fries','Golden potato fries, crispy outside and soft inside.')">View Details</button>
+        </div>
+
+        <div class="food-card" data-category="chicken">
+            <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80" alt="Chicken nuggets">
+            <h3>Chicken Nuggets</h3>
+            <p>Small crispy chicken pieces.</p>
+            <span class="price">$3.99</span>
+            <button class="btn" onclick="showDetails('Chicken Nuggets','Bite-sized pieces of crispy chicken, perfect with your favorite sauce.')">View Details</button>
+        </div>
+
+        <div class="food-card" data-category="drinks">
+            <img src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=600&q=80" alt="Soft drink">
+            <h3>Soft Drinks</h3>
+            <p>Refreshing cold drinks.</p>
+            <span class="price">$1.99</span>
+            <button class="btn" onclick="showDetails('Soft Drinks','Choose from refreshing cold drinks to enjoy with your meal.')">View Details</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- OFFERS -->
+<section class="offers" id="offers">
+    <h2 class="section-title">Special Offers</h2>
+    <p class="section-subtitle">Discover our delicious deals!</p>
+
+    <div class="offer-box">
+        <h3>Family Bucket 🍗</h3>
+        <p>
+            Enjoy a delicious meal with your family!
+            A special combination of crispy chicken,
+            fries and drinks.
+        </p>
+        <a href="#menu" class="btn">Explore Food</a>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+    <h2 class="section-title">Our Gallery</h2>
+    <p class="section-subtitle">A look into the delicious world of KFC</p>
+
+    <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=600&q=80" alt="Chicken wings">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Burger">
+        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80" alt="French fries">
+        <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80" alt="Chicken nuggets">
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2 class="section-title">Contact Us</h2>
+    <p>📍 Find your nearest KFC restaurant</p>
+    <p>🌐 Website: www.kfc.com</p>
+    <p>📱 Follow KFC on social media</p>
+    <p>Thank you for visiting our website!</p>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <h2>KFC <span>🍗</span></h2>
+    <p>It's Finger Lickin' Good!</p>
+    <p>© 2026 KFC Website Project | Created for educational purposes</p>
+</footer>
+
+<!-- FOOD DETAILS POPUP -->
+<div class="modal" id="foodModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 id="modalTitle">Food Name</h2>
+        <p id="modalDescription"></p>
+        <br>
+        <button class="btn" onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<script>
+
+// FOOD DETAILS
+function showDetails(name, description) {
+    document.getElementById("modalTitle").innerText = name;
+    document.getElementById("modalDescription").innerText = description;
+    document.getElementById("foodModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("foodModal").style.display = "none";
+}
+
+// CLOSE WHEN CLICKING OUTSIDE
+window.onclick = function(event) {
+    const modal = document.getElementById("foodModal");
+
+    if (event.target === modal) {
+        closeModal();
+    }
+};
+
+// MENU FILTER
+function filterMenu(category, button) {
+
+    const cards = document.querySelectorAll(".food-card");
+    const buttons = document.querySelectorAll(".category-btn");
+
+    buttons.forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+
+    cards.forEach(card => {
+        if (category === "all" ||
+            card.dataset.category === category) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+}
+
+</script>
+
+</body>
+</html>
